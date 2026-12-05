@@ -3,6 +3,7 @@ export type Vista =
   | "quienes"
   | "recorrido"
   | "novedades"
+  | "galeria"
   | "patrones"
   | "observatorio"
   | "redes"
@@ -27,8 +28,9 @@ export type ItemNav = {
 export const NAV: ItemNav[] = [
   { id: "inicio", titulo: "Inicio", icono: "home", grupo: "Tablero", bajada: "Resumen general y accesos rápidos" },
   { id: "quienes", titulo: "Quiénes somos", icono: "users", grupo: "Institucional", bajada: "Manifiesto, pilares e historia" },
-  { id: "recorrido", titulo: "Recorrido", icono: "calendar", grupo: "Institucional", bajada: "Actividades realizadas y agenda" },
+  { id: "recorrido", titulo: "Recorrido", icono: "calendar", grupo: "Institucional", bajada: "Cronología, galería y agenda" },
   { id: "novedades", titulo: "Novedades", icono: "news", grupo: "Institucional", bajada: "Noticias locales e internacionales" },
+  { id: "galeria", titulo: "Galería", icono: "imagen", grupo: "Institucional", bajada: "Fotos y videos de eventos" },
   { id: "patrones", titulo: "Patrones de Consumo", icono: "chart", grupo: "Investigaciones", bajada: "Encuesta y análisis de patrones de consumo" },
   { id: "observatorio", titulo: "Observatorio Global de Cannabis", icono: "globe", grupo: "Observatorio", bajada: "Observatorio Global de Cannabis" },
   { id: "redes", titulo: "Redes", icono: "network", grupo: "Redes", bajada: "Organizaciones y contactos" },

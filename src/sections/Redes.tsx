@@ -87,9 +87,9 @@ export default function Redes({ irA }: { irA: (v: "facc") => void }) {
             <p className="text-sm text-emerald-50/60">Seleccioná una organización en el grafo.</p>
           )}
           <div className="mt-6 rounded-xl border border-lima-500/25 bg-lima-500/6 p-4">
-            <p className="text-[11px] leading-relaxed text-emerald-50/70">
-              La <strong className="text-lima-300">Federación Argentina de Cannabis y Cáñamo (FACC)</strong> agrupa a 25 organizaciones
-              con personería jurídica en 9-10 provincias. Acción Cannábica es una de las seis organizaciones fundadoras.
+              <p className="text-[11px] leading-relaxed text-emerald-50/70">
+                La <strong className="text-lima-300">Federación Argentina de Cannabis y Cáñamo (FACC)</strong> reúne a 25 organizaciones.
+                Acción Cannábica es una de las seis organizaciones fundadoras.
             </p>
             <button onClick={() => irA("facc")} className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-lima-300 hover:text-lima-200">
               Ver sección FACC <Icon name="arrow" className="h-3.5 w-3.5" />

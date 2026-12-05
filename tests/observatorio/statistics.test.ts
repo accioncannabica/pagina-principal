@@ -7,7 +7,7 @@ import snapshot from '../../public/data/nyc-snapshot.json';
 import { CONTEXT_TERRITORY } from '../../src/observatorio/data/research';
 import { CULTURAL_EVENTS } from '../../src/observatorio/data/research';
 import { dateLabel } from '../../src/observatorio/components/ResearchUI';
-import { eventStatus } from '../../src/observatorio/lib/culture';
+import { eventStatus, upcomingEvents } from '../../src/observatorio/lib/culture';
 
 test('EDA omite nulos sin convertirlos en ceros y usa desviación muestral', () => {
   const s = describe([{ x: 1 }, { x: 2 }, { x: 3 }, { x: null }, { x: '' }], 'x');
@@ -60,6 +60,17 @@ test('fechas de agenda conservan el día civil en Argentina', () => {
   assert.match(dateLabel('2026-10-23'), /^23/);
   const event = { ...CULTURAL_EVENTS[0], start: '2026-10-31', end: '2026-10-31' };
   assert.equal(eventStatus(event, new Date(2026, 9, 30, 23, 0)), 'Próxima edición');
+});
+test('próximos eventos requieren fecha confirmada y se ordenan sin incluir pasados', () => {
+  const base = CULTURAL_EVENTS[0];
+  const events = [
+    { ...base, id: 'sin-fecha', start: null, dateStatus: 'check' as const },
+    { ...base, id: 'no-confirmado', start: '2026-11-02', dateStatus: 'check' as const },
+    { ...base, id: 'pasado', start: '2026-10-30' },
+    ...['06', '03', '01', '05', '02', '04'].map(day => ({ ...base, id: day, start: `2026-11-${day}` })),
+  ];
+  assert.deepEqual(upcomingEvents(events, new Date(2026, 10, 1, 23)).map(event => event.id), ['01', '02', '03', '04', '05']);
+  assert.deepEqual(upcomingEvents(events, new Date(2027, 0, 1)), []);
 });
 test('rechaza días inexistentes en eventos del catálogo', () => {
   assert.throws(() => validateFeed({ schemaVersion: 1, publishedAt: '2026-10-30', events: [{ ...CULTURAL_EVENTS[0], start: '2026-02-30', end: '2026-03-02' }] }));

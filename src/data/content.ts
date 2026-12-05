@@ -10,6 +10,7 @@
  *  - cannabicaargentina.com, elplanteo.com, izquierdadiario.es (asambleas FACC 2023 / 2025).
  *  - InfoLEG / Boletín Oficial: Ley 27.350, Decreto 883/2020, Res. MS 800/2021, 3132/2024, 1780/2025,
  *    Ley 27.669, Res. ARICCAME 1/2024, 41/2026 y 69/2026, Decreto 1147/2026.
+ *  - Galería: fotografías, video y datos del evento proporcionados por la organización.
  *
  * Los bloques marcados como `demo: true` son datos de demostración para los mockups interactivos
  * (EDA, mapa de calor, gradiente de peso, agenda) y deben reemplazarse por series reales.
@@ -35,6 +36,44 @@ export const ORG = {
     { red: "Facebook", handle: "@accannabica", url: "https://www.facebook.com/accannabica?locale=es_LA", seguidores: "Comunidad activa", publicaciones: null, siguiendo: null },
     { red: "YouTube", handle: "Canal institucional", url: "https://www.youtube.com/channel/UCZ-k7AYk0N46MQ_EV_Joavw", seguidores: "Archivo audiovisual", publicaciones: null, siguiendo: null },
   ],
+};
+
+/* ---------------- GALERÍA ---------------- */
+export type EventoGaleria = {
+  id: string;
+  titulo: string;
+  fecha: string;
+  fotos: { archivo: string; descripcion: string }[];
+  videos: { idYoutube: string; titulo: string }[];
+};
+
+export const EVENTO_SENADO: EventoGaleria = {
+    id: "senado-2026-11-27",
+    titulo: "Evento en el Senado - Proyecto de investigación sobre los patrones en el consumo de cannabis",
+    fecha: "27-11-2026",
+    fotos: [
+      { archivo: "galeria/senado-2026-11-27/foto-01.jpeg", descripcion: "Panel de expositoras frente al público en el Senado" },
+      { archivo: "galeria/senado-2026-11-27/foto-02.jpeg", descripcion: "Dos expositores en la mesa del Senado" },
+      { archivo: "galeria/senado-2026-11-27/foto-03.jpeg", descripcion: "Expositor hablando junto a su compañero de mesa" },
+      { archivo: "galeria/senado-2026-11-27/foto-04.jpeg", descripcion: "Dos expositores consultan una computadora durante el evento" },
+      { archivo: "galeria/senado-2026-11-27/foto-05.jpeg", descripcion: "Participantes del evento posan frente al logo del Senado" },
+      { archivo: "galeria/senado-2026-11-27/foto-06.jpeg", descripcion: "Expositor en el atril frente al público" },
+      { archivo: "galeria/senado-2026-11-27/foto-07.jpeg", descripcion: "Vista lateral de la mesa y el público durante la presentación" },
+      { archivo: "galeria/senado-2026-11-27/foto-08.jpeg", descripcion: "Vista de la presentación y asistentes desde la sala" },
+      { archivo: "galeria/senado-2026-11-27/foto-09.jpeg", descripcion: "Dos expositores sentados ante el logo del Senado" },
+      { archivo: "galeria/senado-2026-11-27/foto-10.jpeg", descripcion: "Grupo de participantes frente al logo del Senado" },
+      { archivo: "galeria/senado-2026-11-27/foto-11.jpeg", descripcion: "Expositor hablando frente a un micrófono" },
+    ],
+    videos: [
+      { idYoutube: "DvKv7JtDvxo", titulo: "Video del evento en el Senado" },
+    ],
+};
+
+export const GALERIA: EventoGaleria[] = [EVENTO_SENADO];
+
+export const NOVEDAD_SENADO = {
+  titulo: "Presentación del proyecto de investigación: Patrones de consumo de cannabis y percepciones de salud en usuarios y usuarias de Argentina y América Latina",
+  organizacion: "Organiza el senador nacional Carlos Linares junto con la Asociación Civil Acción Cannábica.",
 };
 
 export const KPIS = [
@@ -97,6 +136,7 @@ export const HITOS = [
 /* ---------------- RECORRIDO / AGENDA ---------------- */
 export type Actividad = {
   fecha: string;
+  fechaFin?: string;
   tipo: "Jornada" | "Capacitación" | "Militancia" | "Cultivo" | "Investigación" | "Internacional";
   titulo: string;
   lugar: string;
@@ -104,17 +144,69 @@ export type Actividad = {
   detalle: string;
   alcance: "Local" | "Provincial" | "Nacional" | "Internacional";
   demo?: boolean;
+  contexto?: boolean;
+  fuentes?: { plataforma: "Instagram" | "Facebook" | "YouTube" | "Web"; etiqueta: string; url: string }[];
+  galeriaId?: string;
 };
 
 export const ACTIVIDADES: Actividad[] = [
-  { fecha: "2025-03-15", tipo: "Militancia", titulo: "3ª Asamblea General Ordinaria de la FACC", lugar: "San Ignacio", provincia: "Misiones", detalle: "15 organizaciones de todas las regiones. Estrategias de despenalización, nueva Ley de Drogas e industria del cáñamo.", alcance: "Nacional" },
-  { fecha: "2025-05-09", tipo: "Capacitación", titulo: "Congreso Internacional de Cáñamo Industrial y Cannabis Medicinal", lugar: "UNAJ — Buenos Aires", provincia: "Buenos Aires", detalle: "Participación de ONGs de todo el país, mesas de legislación, agronomía y uso veterinario.", alcance: "Internacional" },
-  { fecha: "2025-08-09", tipo: "Jornada", titulo: "Jornada de Cannabis Terapéutico, Adaptógenos y Psilocibina", lugar: "Sala Luz y Fuerza — Córdoba", provincia: "Córdoba", detalle: "Endocannabinología y alternativas terapéuticas para profesionales de la salud y público general.", alcance: "Provincial" },
-  { fecha: "2025-09-16", tipo: "Investigación", titulo: "Relevamiento a usuaries y cultivadores (Ley 23.737)", lugar: "CABA", provincia: "CABA", detalle: "Instrumento de 32 preguntas implementado junto a Ciencia Sativa y AUPAC; análisis de causas y perfiles.", alcance: "Nacional" },
-  { fecha: "2026-02-26", tipo: "Militancia", titulo: "Red Federal de Abogacía Cannábica", lugar: "Encuentro nacional", provincia: "CABA", detalle: "25 miembros, 19 fundadores en 11 provincias. Contención jurídica federal para casos por cultivo.", alcance: "Nacional" },
-  { fecha: "2026-06-30", tipo: "Investigación", titulo: "ARICCAME — Resolución 41/2026", lugar: "Nación", provincia: "Nacional", detalle: "Régimen especial de adecuación para licencias de órganos de propagación de Cannabis sativa L. con fines medicinales.", alcance: "Nacional" },
-  { fecha: "2026-09-03", tipo: "Investigación", titulo: "ARICCAME — Resolución 69/2026", lugar: "Nación", provincia: "Nacional", detalle: "Licencias de cáñamo con fin hortícola (inflorescencias y biomasa, THC ≤ 1%): 4 categorías, 5 años de vigencia.", alcance: "Nacional" },
-  { fecha: "2026-10-06", tipo: "Militancia", titulo: "Decreto 1147/2026 — intervención ARICCAME", lugar: "Nación", provincia: "Nacional", detalle: "Prórroga por un año de la intervención del organismo; pendientes de licenciamiento y trazabilidad.", alcance: "Nacional" },
+  { fecha: "2025-03-15", tipo: "Militancia", titulo: "3ª Asamblea General Ordinaria de la FACC", lugar: "San Ignacio", provincia: "Misiones", detalle: "15 organizaciones de todas las regiones. Estrategias de despenalización, nueva Ley de Drogas e industria del cáñamo.", alcance: "Nacional", fuentes: [{ plataforma: "Instagram", etiqueta: "Archivo institucional", url: "https://www.instagram.com/accannabica/" }] },
+  { fecha: "2025-05-09", tipo: "Capacitación", titulo: "Congreso Internacional de Cáñamo Industrial y Cannabis Medicinal", lugar: "UNAJ — Buenos Aires", provincia: "Buenos Aires", detalle: "Participación de ONGs de todo el país, mesas de legislación, agronomía y uso veterinario.", alcance: "Internacional", fuentes: [{ plataforma: "Instagram", etiqueta: "Archivo institucional", url: "https://www.instagram.com/accannabica/" }] },
+  { fecha: "2025-08-09", tipo: "Jornada", titulo: "Jornada de Cannabis Terapéutico, Adaptógenos y Psilocibina", lugar: "Sala Luz y Fuerza — Córdoba", provincia: "Córdoba", detalle: "Endocannabinología y alternativas terapéuticas para profesionales de la salud y público general.", alcance: "Provincial", fuentes: [{ plataforma: "Instagram", etiqueta: "Archivo institucional", url: "https://www.instagram.com/accannabica/" }] },
+  { fecha: "2025-09-16", tipo: "Investigación", titulo: "Relevamiento a usuaries y cultivadores (Ley 23.737)", lugar: "CABA", provincia: "CABA", detalle: "Instrumento de 32 preguntas implementado junto a Ciencia Sativa y AUPAC; análisis de causas y perfiles.", alcance: "Nacional", fuentes: [{ plataforma: "Instagram", etiqueta: "Archivo institucional", url: "https://www.instagram.com/accannabica/" }] },
+  { fecha: "2025-04-07", tipo: "Militancia", titulo: "Red Federal de Abogacía Cannábica", lugar: "Encuentro nacional", provincia: "CABA", detalle: "Conformación de una asociación civil federal con especialistas en marcos regulatorios de cannabis y cáñamo: 25 miembros, 19 fundadores en 11 provincias.", alcance: "Nacional", fuentes: [{ plataforma: "Web", etiqueta: "Foro de Abogados de San Juan", url: "https://www.fasj.org.ar/wp/2025/04/07/conformacion-de-la-red-federal-de-abogacia-cannabica/" }] },
+  {
+    fecha: "2026-04-27",
+    fechaFin: "2026-05-02",
+    tipo: "Jornada",
+    titulo: "Semana Cannabis 2026",
+    lugar: "AMBA — presencial y virtual",
+    provincia: "Buenos Aires / CABA",
+    detalle: "Seis días de paneles, debates, capacitaciones y activismo bajo la consigna «Basta de personas presas por Marihuana». La agenda incluyó formación técnica, industria y cultivo, cannabis medicinal y derechos humanos.",
+    alcance: "Nacional",
+    fuentes: [
+      { plataforma: "Instagram", etiqueta: "Programa de la Semana Cannabis", url: "https://www.instagram.com/accannabica/p/DXc_C9HEd5O/" },
+      { plataforma: "Instagram", etiqueta: "Convocatoria general", url: "https://www.instagram.com/accannabica/p/DXXy4x-kZQO/" },
+    ],
+  },
+  {
+    fecha: "2026-08-15",
+    fechaFin: "2026-08-16",
+    tipo: "Militancia",
+    titulo: "IV Asamblea Anual Ordinaria de la FACC",
+    lugar: "Villa Carlos Paz",
+    provincia: "Córdoba",
+    detalle: "Balances, debate colectivo y definición de líneas de trabajo para la Federación. Acción Cannábica fue elegida para la presidencia de la FACC por el período 2026-2029.",
+    alcance: "Nacional",
+    fuentes: [{ plataforma: "Instagram", etiqueta: "Crónica de la asamblea", url: "https://www.instagram.com/accannabica/p/Dc_dss3ET-w/" }],
+  },
+  {
+    fecha: "2026-10-19",
+    tipo: "Militancia",
+    titulo: "Volanteada rumbo a la Marcha Nacional de la Marihuana",
+    lugar: "Plaza Congreso",
+    provincia: "CABA",
+    detalle: "Acción conjunta con organizaciones y activistas cannábicos para convocar a la movilización del 28 de noviembre y exigir el fin de la criminalización.",
+    alcance: "Nacional",
+    fuentes: [{ plataforma: "Instagram", etiqueta: "Registro de la volanteada", url: "https://www.instagram.com/accannabica/p/DezSMLxRK4V/" }],
+  },
+  {
+    fecha: "2026-11-27",
+    tipo: "Investigación",
+    titulo: "Presentación del proyecto de investigación en el Senado",
+    lugar: "Salón Auditorio Emar Acosta — Senado de la Nación",
+    provincia: "CABA",
+    detalle: "Presentación de «Patrones de consumo de cannabis y percepciones de salud en usuarios/as de Argentina y América Latina», seguida de una mesa sobre actualidad legal y judicial del cannabis en Argentina.",
+    alcance: "Nacional",
+    fuentes: [
+      { plataforma: "Instagram", etiqueta: "Crónica del evento", url: "https://www.instagram.com/accannabica/p/Dgfb9jjEX9U/" },
+      { plataforma: "YouTube", etiqueta: "Registro audiovisual", url: "https://www.youtube.com/watch?v=DvKv7JtDvxo" },
+    ],
+    galeriaId: EVENTO_SENADO.id,
+  },
+  { fecha: "2026-06-30", tipo: "Investigación", titulo: "ARICCAME — Resolución 41/2026", lugar: "Nación", provincia: "Nacional", detalle: "Régimen especial de adecuación para licencias de órganos de propagación de Cannabis sativa L. con fines medicinales.", alcance: "Nacional", contexto: true },
+  { fecha: "2026-09-03", tipo: "Investigación", titulo: "ARICCAME — Resolución 69/2026", lugar: "Nación", provincia: "Nacional", detalle: "Licencias de cáñamo con fin hortícola (inflorescencias y biomasa, THC ≤ 1%): 4 categorías, 5 años de vigencia.", alcance: "Nacional", contexto: true },
+  { fecha: "2026-10-06", tipo: "Militancia", titulo: "Decreto 1147/2026 — intervención ARICCAME", lugar: "Nación", provincia: "Nacional", detalle: "Prórroga por un año de la intervención del organismo; pendientes de licenciamiento y trazabilidad.", alcance: "Nacional", contexto: true },
   /* --- Agenda próxima (estructura; a confirmar por la organización) --- */
   { fecha: "2026-11-21", tipo: "Jornada", titulo: "Jornada de formación para organizaciones miembras", lugar: "Sede a confirmar — CABA", provincia: "CABA", detalle: "Taller de requisitos REPROCANN para asociaciones civiles y fundaciones (Res. 1780/2025).", alcance: "Local", demo: true },
   { fecha: "2026-12-05", tipo: "Capacitación", titulo: "Clínica de cultivo: control de THC y buenas prácticas", lugar: "Encuentro agroecológico", provincia: "Buenos Aires", detalle: "Buenas prácticas agrícolas, identificación de lotes y manejo de muestras según Anexos ARICCAME.", alcance: "Provincial", demo: true },
@@ -122,6 +214,23 @@ export const ACTIVIDADES: Actividad[] = [
 ];
 
 export const AGENDA_FILTROS = ["Todos", "Jornada", "Capacitación", "Militancia", "Cultivo", "Investigación", "Internacional"] as const;
+
+export const ARCHIVO_SOCIAL = [
+  { titulo: "Fotos en Facebook", descripcion: "Registro fotográfico público de Acción Cannábica.", plataforma: "Facebook", tipo: "Fotos", icono: "face", url: "https://www.facebook.com/accannabica/photos?locale=es_LA" },
+  { titulo: "Reels en Facebook", descripcion: "Videos breves publicados por la organización.", plataforma: "Facebook", tipo: "Reels", icono: "face", url: "https://www.facebook.com/accannabica/reels/?locale=es_LA" },
+  { titulo: "Fotos en Instagram", descripcion: "Publicaciones y carruseles del archivo institucional.", plataforma: "Instagram", tipo: "Fotos", icono: "insta", url: "https://www.instagram.com/accannabica/" },
+  { titulo: "Reels en Instagram", descripcion: "Reels y publicaciones audiovisuales de @accannabica.", plataforma: "Instagram", tipo: "Reels", icono: "insta", url: "https://www.instagram.com/accannabica/reels/" },
+] as const;
+
+export const DESTACADOS_HISTORICOS = [
+  { titulo: "Eventos / Agenda", url: "https://www.instagram.com/stories/highlights/17893937584993451/" },
+  { titulo: "MNM 2023", url: "https://www.instagram.com/stories/highlights/18312779197136208/" },
+  { titulo: "S. Cannabis 2023", url: "https://www.instagram.com/stories/highlights/18000101641686826/" },
+  { titulo: "XIII Marcha 2022", url: "https://www.instagram.com/stories/highlights/17949635297462390/" },
+  { titulo: "Expo Córdoba", url: "https://www.instagram.com/stories/highlights/17953397410852664/" },
+  { titulo: "Semana Cannabis", url: "https://www.instagram.com/stories/highlights/17938231634099200/" },
+  { titulo: "Congreso 2021", url: "https://www.instagram.com/stories/highlights/17980197844416464/" },
+] as const;
 
 /* ---------------- NOVEDADES ---------------- */
 export type Noticia = {
@@ -218,7 +327,7 @@ export const NOTICIAS: Noticia[] = [
 export type Organizacion = {
   nombre: string;
   sigla: string;
-  ambito: "Local" | "Provincial" | "Nacional" | "Internacional";
+  ambito: "Local" | "Provincial" | "Nacional" | "Internacional" | "Por confirmar";
   territorio: string;
   eje: string;
   contacto: string;
@@ -229,26 +338,36 @@ export type Organizacion = {
 };
 
 export const ORGANIZACIONES: Organizacion[] = [
+  { nombre: "ACUPEC Unidos por el Cannabis", sigla: "ACUPEC", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "info.acupec@gmail.com", instagram: "https://www.instagram.com/acupec.salud/", facc: true },
+  { nombre: "ARCANN", sigla: "ARCANN", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "arcann.reconquista@gmail.com", instagram: "https://www.instagram.com/arcann.oficial/", facc: true },
+  { nombre: "Asociación Civil AUPAC", sigla: "AUPAC", ambito: "Provincial", territorio: "Rosario, Santa Fe", eje: "Clínica · Formación · Políticas públicas", contacto: "infoaupac@gmail.com", web: "https://aupac.org.ar/", instagram: "https://www.instagram.com/aupac_/", facc: true },
   { nombre: "Asociación Civil Acción Cannábica", sigla: "ACCA", ambito: "Nacional", territorio: "CABA", eje: "Derechos · Salud · Cultura", contacto: "info@accioncannabica.org.ar", instagram: "https://www.instagram.com/accannabica/", facc: true },
-  { nombre: "Asociación de Usuaries y Profesionales para el Abordaje del Cannabis", sigla: "AUPAC", ambito: "Provincial", territorio: "Rosario, Santa Fe", eje: "Clínica · Formación · Políticas públicas", contacto: "aupac.org.ar", web: "https://aupac.org.ar/", facc: true },
-  { nombre: "Asociación Civil Ciencia Sativa", sigla: "Ciencia Sativa", ambito: "Provincial", territorio: "Río Negro", eje: "Cultivo · Convenio INTA", contacto: "Presidencia de la FACC", facc: true },
-  { nombre: "Cogollos Córdoba", sigla: "Cogollos", ambito: "Provincial", territorio: "Córdoba", eje: "Pionera del movimiento · CD FACC", contacto: "Referente: Nicolás Costamagna", facc: true },
-  { nombre: "Proyecto Cáñamo", sigla: "PC", ambito: "Provincial", territorio: "Buenos Aires", eje: "Industria · Agroecología", contacto: "Miembro fundador FACC", facc: true },
-  { nombre: "Doing Canna", sigla: "DC", ambito: "Provincial", territorio: "Buenos Aires", eje: "Investigación · Cultivo", contacto: "Miembro fundador FACC", facc: true },
-  { nombre: "Cannabicultores del Sur", sigla: "CdS", ambito: "Provincial", territorio: "Sur argentino", eje: "Cultivo asociativo", contacto: "Miembro FACC", facc: true },
-  { nombre: "Asociación Correntina Cannábica", sigla: "ACC", ambito: "Provincial", territorio: "Corrientes", eje: "Acompañamiento · Derechos", contacto: "Miembro FACC", facc: true },
-  { nombre: "Club de Cultivo Brotar", sigla: "Brotar", ambito: "Provincial", territorio: "El Trapiche, San Luis", eje: "Cultivo · Anfitrión asamblea 2023", contacto: "Miembro FACC", facc: true },
-  { nombre: "Colectivo Cannábico Traslasierra", sigla: "CCT", ambito: "Provincial", territorio: "Traslasierra, Córdoba", eje: "Comunitario · Agroecología", contacto: "Miembro FACC", facc: true },
-  { nombre: "Misiones Activa", sigla: "MA", ambito: "Provincial", territorio: "Misiones", eje: "Mesa provincial de cannabis", contacto: "Anfitrión asamblea 2025", facc: true },
-  { nombre: "Madres Cultivadoras Argentinas", sigla: "MCA", ambito: "Nacional", territorio: "Federal", eje: "Género · Cuidados", contacto: "Miembro FACC", facc: true },
-  { nombre: "Laboratorio Popular Argentino", sigla: "LPA", ambito: "Nacional", territorio: "Federal", eje: "Extracción · Control de calidad", contacto: "Miembro FACC", facc: true },
-  { nombre: "Raíces de Fuego", sigla: "RF", ambito: "Provincial", territorio: "Noroeste argentino", eje: "Cultura · Militancia", contacto: "Miembro FACC", facc: true },
-  { nombre: "Venado Planta Salud", sigla: "VPS", ambito: "Provincial", territorio: "Venado Tuerto, Santa Fe", eje: "Salud · Cultivo solidario", contacto: "Miembro FACC", facc: true },
+  { nombre: "Asociación Civil Cogollo Córdoba", sigla: "Cogollos", ambito: "Provincial", territorio: "Córdoba", eje: "No informado", contacto: "cogollosargentina@gmail.com", instagram: "https://www.instagram.com/asociacioncivilcogolloscordoba/", facc: true },
+  { nombre: "Asociación Civil Familias Cultivando", sigla: "Familias Cultivando", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "familiascultivandocannabis@gmail.com", instagram: "https://www.instagram.com/familiascultivando/", facc: true },
+  { nombre: "Brotar", sigla: "Brotar", ambito: "Provincial", territorio: "El Trapiche, San Luis", eje: "Cultivo · Anfitrión de asamblea FACC", contacto: "brotar.espacio@gmail.com", instagram: "https://www.instagram.com/brotar.ong/", facc: true },
+  { nombre: "Asociación Cannabicultora del Sur", sigla: "ACS", ambito: "Provincial", territorio: "Sur argentino", eje: "Cultivo asociativo", contacto: "cannabicultoradelsur@gmail.com", instagram: "https://www.instagram.com/cannabicultura_del_sur/", facc: true },
+  { nombre: "Cannabis Medicinal Bahía Blanca", sigla: "CMBB", ambito: "Provincial", territorio: "Bahía Blanca, Buenos Aires", eje: "No informado", contacto: "cannabismedicinalbbca@gmail.com", facc: true },
+  { nombre: "Ciencia Sativa", sigla: "Ciencia Sativa", ambito: "Provincial", territorio: "Río Negro", eje: "Cultivo · Convenio INTA", contacto: "ccsbariloche@gmail.com", facc: true },
+  { nombre: "Colectivo Cannábico Traslasierra", sigla: "CCT", ambito: "Provincial", territorio: "Traslasierra, Córdoba / Buenos Aires", eje: "Comunitario · Agroecología", contacto: "colectivocannabicotraslasierra@gmail.com", instagram: "https://www.instagram.com/colectivocannabicotraslasierra/", facc: true },
+  { nombre: "Dedo Verde", sigla: "Dedo Verde", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "somosdedoverde@gmail.com", instagram: "https://www.instagram.com/dedoverdeok/", facc: true },
+  { nombre: "DOING CANNA", sigla: "Doing Canna", ambito: "Provincial", territorio: "Buenos Aires", eje: "Investigación · Cultivo", contacto: "villcarina@gmail.com", instagram: "https://www.instagram.com/doingcanna/", facc: true },
+  { nombre: "Edén Club", sigla: "Edén Club", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "eden.cclub@gmail.com", facc: true },
+  { nombre: "MACCU", sigla: "MACCU", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "maccuclub@gmail.com", facc: true },
+  { nombre: "Mario Dispensario", sigla: "Mario", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "mariodispensario@gmail.com", facc: true },
+  { nombre: "Misiones Activa", sigla: "MA", ambito: "Provincial", territorio: "Misiones", eje: "Mesa provincial de cannabis", contacto: "misionesactiva.adm@gmail.com", facc: true },
+  { nombre: "Monte Cannabis", sigla: "Monte Cannabis", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "cannabismonte@gmail.com", facc: true },
+  { nombre: "Orgánica", sigla: "Orgánica", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "organicaasociacion@gmail.com", facc: true },
+  { nombre: "Proyecto Cáñamo", sigla: "PC", ambito: "Provincial", territorio: "Buenos Aires", eje: "Industria · Agroecología", contacto: "proyectocanamo@gmail.com", facc: true },
+  { nombre: "Raíces de Fuego", sigla: "RF", ambito: "Por confirmar", territorio: "No informado", eje: "Cultura · Militancia", contacto: "raicesdefuegotdf@gmail.com", facc: true },
+  { nombre: "Simbiosis AC", sigla: "Simbiosis", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "simbiosisong18@gmail.com", facc: true },
+  { nombre: "Verdesco", sigla: "Verdesco", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "hola@verdesco.com.ar", facc: true },
+  { nombre: "Educannar", sigla: "Educannar", ambito: "Por confirmar", territorio: "No informado", eje: "No informado", contacto: "educannar@gmail.com", facc: true },
+  { nombre: "Venado Salud", sigla: "Venado Salud", ambito: "Provincial", territorio: "Venado Tuerto, Santa Fe", eje: "Salud · Cultivo solidario", contacto: "venadoplantasalud@gmail.com", facc: true },
   { nombre: "Centro de Estudios sobre la Cultura Cannábica Argentina", sigla: "CECCa", ambito: "Nacional", territorio: "Federal", eje: "Cultura · Historia · Archivo", contacto: "Primera personería sin alterar nombre (2013)", facc: false },
   { nombre: "Cannabis Medicinal Origen San Juan", sigla: "CANME", ambito: "Provincial", territorio: "San Juan", eje: "Medicinal · Producción", contacto: "Presente en Congreso UNAJ 2025", facc: false },
   { nombre: "Comunidad Cannábica Córdoba", sigla: "CCC", ambito: "Provincial", territorio: "Córdoba", eje: "Personería 2020 · 8.000 firmas", contacto: "Sandra Bertea (presidenta)", facc: false },
   { nombre: "Frente de Organizaciones Cannábicas Argentinas", sigla: "FOCA", ambito: "Nacional", territorio: "Federal", eje: "Antecedente histórico de la FACC", contacto: "Consejo Consultivo Honorario Ley 27.350", facc: false },
-  { nombre: "Federación Argentina de Cannabis y Cáñamo", sigla: "FACC", ambito: "Nacional", territorio: "25 organizaciones · 9-10 provincias", eje: "Federación · Mesa consultiva ARICCAME", contacto: "facc.info", web: "https://facc.info/", instagram: "https://www.instagram.com/faccarg/", facc: true },
+  { nombre: "Federación Argentina de Cannabis y Cáñamo", sigla: "FACC", ambito: "Nacional", territorio: "25 organizaciones · alcance federal", eje: "Federación · Mesa consultiva REPROCANN", contacto: "administracion.facc@gmail.com", web: "https://facc.info/", instagram: "https://www.instagram.com/faccarg/", facc: false },
   { nombre: "Red Federal de Abogacía Cannábica", sigla: "RFAC", ambito: "Nacional", territorio: "11 provincias", eje: "Jurídico · 25 miembros", contacto: "fasj.org.ar", web: "https://www.fasj.org.ar/", facc: false },
   { nombre: "Red de Cannabis Medicinal del CONICET", sigla: "RCMC", ambito: "Nacional", territorio: "Federal", eje: "Ciencia · Evidencia", contacto: "CONICET", facc: false },
   { nombre: "Consejo Consultivo Honorario (Ley 27.350)", sigla: "CCH", ambito: "Nacional", territorio: "Nación", eje: "CONICET · ANMAT · Ministerio de Salud · 3 ONG", contacto: "Órgano consultivo nacional", facc: false },
@@ -259,14 +378,19 @@ export const ORGANIZACIONES: Organizacion[] = [
 export const FACC = {
   nombre: "Federación Argentina de Cannabis y Cáñamo",
   sigla: "FACC",
+  email: "administracion.facc@gmail.com",
   web: "https://facc.info/",
   instagram: "https://www.instagram.com/faccarg/",
   fundacion: 2022,
   miembros: 25,
   provincias: "9-10 provincias con personería jurídica",
   fundadoras: ["AUPAC (Rosario)", "Ciencia Sativa (Río Negro)", "Acción Cannábica (Buenos Aires)", "Proyecto Cáñamo (Buenos Aires)", "Cogollos Córdoba (Córdoba)", "Doing Canna (Buenos Aires)"],
-  presidencia: "Roxana Aguirre (Ciencia Sativa)",
-  secretariaGeneral: "Integrante de Acción Cannábica",
+  fundadorasSiglas: ["AUPAC", "Ciencia Sativa", "ACCA", "PC", "Cogollos", "Doing Canna"],
+  comisionDirectiva: [
+    { cargo: "Presidencia", nombre: "Nicolás Emanuel Milione", organizacion: "Asociación Civil Acción Cannábica", territorio: "CABA" },
+    { cargo: "Secretaría", nombre: "Nicolás Costamagna", organizacion: "Asociación Civil Cogollos Córdoba", territorio: "Córdoba" },
+    { cargo: "Tesorería", nombre: "Agustín Pabón Maciel", organizacion: "Asociación Civil AUPAC", territorio: "Santa Fe" },
+  ],
   antecedente: "Frente de Organizaciones Cannábicas Argentinas (FOCA)",
   identidad: "Federación verdadera, feminista y agroecológica: más de 20 organizaciones con personería jurídica en más de 9-10 provincias.",
   asambleas: [
@@ -277,6 +401,7 @@ export const FACC = {
     { titulo: "Nueva Ley de Drogas", texto: "Estrategia federal por una ley respetuosa de les usuaries, con perspectiva de derechos humanos y desarrollo sustentable." },
     { titulo: "Industria y cáñamo", texto: "Articulación con provincias, cooperativa semillera, fitomejoramiento y nodos productivos." },
     { titulo: "Género y cuidados", texto: "Talleres de formación para las grupalidades que componen la federación, con mirada feminista." },
+    { titulo: "Mesa consultiva REPROCANN", texto: "Participación y articulación institucional sobre el programa, su reglamentación y las necesidades de les usuaries." },
   ],
 };
 

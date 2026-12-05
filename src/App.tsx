@@ -7,6 +7,7 @@ import Inicio from "./sections/Inicio";
 import QuienesSomos from "./sections/QuienesSomos";
 import Recorrido from "./sections/Recorrido";
 import Novedades from "./sections/Novedades";
+import Galeria from "./sections/Galeria";
 import Patrones from "./sections/Patrones";
 import Redes from "./sections/Redes";
 import Reprocann from "./sections/Reprocann";
@@ -30,7 +31,7 @@ export default function App() {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    if (vista !== "patrones") {
+    if (vista !== "patrones" && !(vista === "galeria" && window.location.hash.startsWith("#galeria/")) && !(vista === "observatorio" && window.location.hash.startsWith("#observatorio/"))) {
       const expectedHash = `#${vista}`;
       if (window.location.hash !== expectedHash) {
         history.replaceState(null, "", expectedHash);
@@ -57,6 +58,16 @@ export default function App() {
     setQ("");
   };
 
+  const irAGaleria = (id: string) => {
+    history.replaceState(null, "", `#galeria/${id}`);
+    irA("galeria");
+  };
+
+  const irACultura = () => {
+    history.replaceState(null, "", "#observatorio/cultura");
+    irA("observatorio");
+  };
+
   const resultados = useMemo(() => {
     if (!q.trim()) return [];
     const t = q.toLowerCase();
@@ -73,6 +84,8 @@ export default function App() {
         return <Recorrido />;
       case "novedades":
         return <Novedades />;
+      case "galeria":
+        return <Galeria />;
       case "patrones":
         return <Patrones />;
       case "observatorio":
@@ -94,7 +107,7 @@ export default function App() {
       case "contacto":
         return <Contacto irA={irA} />;
       default:
-        return <Inicio irA={irA} />;
+        return <Inicio irA={irA} irAGaleria={irAGaleria} irACultura={irACultura} />;
     }
   };
 

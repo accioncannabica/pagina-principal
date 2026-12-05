@@ -17,6 +17,7 @@ const PATHS: Record<string, ReactNode> = {
   users: <path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />,
   calendar: <path d="M3 9h18M7 3v3M17 3v3M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />,
   news: <path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5zm15 3h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2M8 9h7M8 13h7" />,
+  imagen: <path d="M4 4h16v16H4V4zm0 12 4-4 3 3 3-4 6 6M9 8h.01" />,
   network: <path d="M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7.5 18l4-4.5m5 0l4 4.5M9 7l3 3h0l3-3" />,
   clipboard: <path d="M9 3h6v3H9V3zM7 6h10a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm2 6h6M9 15h6" />,
   shop: <path d="M4 8h16l-1.2 12H5.2L4 8zm4 0V6a4 4 0 0 1 8 0v2M9 12v6M15 12v6" />,

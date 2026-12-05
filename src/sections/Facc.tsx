@@ -1,10 +1,38 @@
 import { FACC, ORGANIZACIONES } from "../data/content";
-import { Badge, Boton, DemoBadge, Icon, Panel, Reveal, SectionTitle } from "../components/ui";
+import { Badge, Boton, Icon, Panel, Reveal, SectionTitle } from "../components/ui";
+import type { FormEvent } from "react";
 import type { Vista } from "../types";
+
+function usuarioInstagram(url: string) {
+  const usuario = url.split("/").filter(Boolean).pop();
+  return usuario ? `@${usuario}` : "@";
+}
 
 export default function Facc({ irA }: { irA: (v: Vista) => void }) {
   const miembros = ORGANIZACIONES.filter((o) => o.facc && o.sigla !== "FACC");
-  const fundadoras = miembros.filter((o) => FACC.fundadoras.some((f) => f.startsWith(o.sigla.slice(0, 3)) || f.includes(o.sigla)));
+  const fundadoras = miembros.filter((o) => FACC.fundadorasSiglas.includes(o.sigla));
+
+  const prepararSolicitud = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const datos = new FormData(event.currentTarget);
+    const organizacion = String(datos.get("organizacion") ?? "");
+    const contacto = String(datos.get("contacto") ?? "");
+    const cambios = String(datos.get("cambios") ?? "");
+    const asunto = `Actualización de datos FACC — ${organizacion}`;
+    const cuerpo = [
+      "Solicitud de actualización de datos para la sección FACC.",
+      "",
+      `Organización: ${organizacion}`,
+      `Contacto de respuesta: ${contacto}`,
+      "",
+      "Datos a actualizar:",
+      cambios,
+      "",
+      "Esta solicitud requiere revisión y aprobación antes de publicar cualquier cambio.",
+    ].join("\n");
+
+    window.location.href = `mailto:${FACC.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  };
 
   return (
     <div className="space-y-12">
@@ -16,7 +44,7 @@ export default function Facc({ irA }: { irA: (v: Vista) => void }) {
           </>
         }
         bajada={FACC.identidad}
-        icono="globe"
+        emblema={<img src="/facc-logo.png" alt="Logo de la FACC" className="h-14 w-14 rounded-xl object-contain" />}
       />
 
       {/* Cabecera */}
@@ -36,8 +64,8 @@ export default function Facc({ irA }: { irA: (v: Vista) => void }) {
             </p>
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
-                ["Presidencia", FACC.presidencia],
-                ["Secretaría General", FACC.secretariaGeneral],
+                ["Contacto", FACC.email],
+                ["Instagram", "@faccarg"],
                 ["Antecedente", FACC.antecedente],
                 ["Identidad", "Feminista y agroecológica"],
               ].map(([k, v]) => (
@@ -101,10 +129,32 @@ export default function Facc({ irA }: { irA: (v: Vista) => void }) {
         </div>
       </Panel>
 
+      {/* Comisión Directiva */}
+      <section>
+        <SectionTitle
+          kicker="Autoridades"
+          titulo="Comisión Directiva"
+          bajada="Cargos principales de la nueva conducción, con sus organizaciones de referencia."
+          icono="users"
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {FACC.comisionDirectiva.map((autoridad, i) => (
+            <Reveal key={autoridad.cargo} delay={i * 80}>
+              <Panel className="h-full p-5">
+                <Badge tone={i === 0 ? "lima" : i === 1 ? "cian" : "violeta"}>{autoridad.cargo}</Badge>
+                <h3 className="mt-4 text-base font-semibold text-white">{autoridad.nombre}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-emerald-50/65">{autoridad.organizacion}</p>
+                <p className="mt-1 font-mono text-[10px] text-emerald-50/45">{autoridad.territorio}</p>
+              </Panel>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Líneas de trabajo */}
       <section>
-        <SectionTitle kicker="Líneas de trabajo" titulo="Tres ejes de la Federación" icono="clipboard" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionTitle kicker="Líneas de trabajo" titulo="Cuatro ejes de la Federación" icono="clipboard" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FACC.lineas.map((l, i) => (
             <Reveal key={l.titulo} delay={i * 80}>
               <Panel className="h-full p-5">
@@ -124,38 +174,91 @@ export default function Facc({ irA }: { irA: (v: Vista) => void }) {
         <SectionTitle
           kicker="Miembros"
           titulo="Organizaciones que integran la Federación"
-          bajada="Referenciadas e interconectadas desde este tablero: hacé clic en una ficha para ver su contacto en la sección Redes."
+          bajada="Nómina proporcionada por la FACC. Los datos no informados se identifican explícitamente hasta recibir una actualización."
           icono="network"
         />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {miembros.map((o, i) => (
             <Reveal key={o.sigla} delay={Math.min(i * 55, 400)}>
-              <button onClick={() => irA("redes")} className="group h-full w-full text-left">
-                <Panel className="h-full p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl border border-lima-500/30 bg-lima-500/10 font-mono text-[10px] font-bold text-lima-300">
-                      {o.sigla.slice(0, 3)}
-                    </span>
-                    <Badge tone={o.ambito === "Nacional" ? "lima" : "ambar"}>{o.ambito}</Badge>
-                  </div>
-                  <h3 className="mt-3 text-xs font-semibold leading-snug text-white group-hover:text-lima-200">{o.nombre}</h3>
-                  <p className="mt-1 text-[10px] text-emerald-50/50">{o.territorio}</p>
-                  <p className="mt-2 text-[10px] leading-relaxed text-emerald-50/60">{o.eje}</p>
-                  <p className="mt-3 border-t border-white/8 pt-2 font-mono text-[9px] text-emerald-50/45">{o.contacto}</p>
-                </Panel>
-              </button>
+              <Panel className="flex h-full flex-col p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl border border-lima-500/30 bg-lima-500/10 font-mono text-[10px] font-bold text-lima-300">
+                    {o.sigla.slice(0, 3)}
+                  </span>
+                </div>
+                <h3 className="mt-3 text-xs font-semibold leading-snug text-white">{o.nombre}</h3>
+                <p className="mt-1 text-[10px] text-emerald-50/50">{o.territorio}</p>
+                <p className="mt-2 text-[10px] leading-relaxed text-emerald-50/60">{o.eje}</p>
+                <div className="mt-3 space-y-2 border-t border-white/8 pt-2">
+                  <a href={`mailto:${o.contacto}`} className="block break-all font-mono text-[9px] text-lima-300/80 hover:text-lima-200">
+                    {o.contacto}
+                  </a>
+                  {o.instagram ? (
+                    <a href={o.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[9px] text-cian-300/80 hover:text-cian-200">
+                      <Icon name="insta" className="h-3 w-3" /> {usuarioInstagram(o.instagram)}
+                    </a>
+                  ) : (
+                    <p className="font-mono text-[9px] text-emerald-50/35">Instagram no informado</p>
+                  )}
+                </div>
+                <button onClick={() => irA("redes")} className="mt-auto pt-3 text-left text-[10px] font-semibold text-lima-300 hover:text-lima-200">
+                  Ver en Redes →
+                </button>
+              </Panel>
             </Reveal>
           ))}
         </div>
-        <Reveal>
-          <Panel className="mt-5 flex flex-wrap items-center gap-3 p-5">
-            <DemoBadge texto="En actualización" />
-            <p className="text-[11px] leading-relaxed text-emerald-50/60">
-              La nómina completa y actualizada de organizaciones miembras se publica en los canales oficiales de la FACC. Este tablero
-              referencia a las organizaciones con presencia pública documentada en asambleas, congresos y entrevistas.
-            </p>
-          </Panel>
-        </Reveal>
+      </section>
+
+      {/* Actualización de datos */}
+      <section>
+        <SectionTitle
+          kicker="Mantenimiento"
+          titulo="Proponer una actualización"
+          bajada="La solicitud se prepara en tu cliente de correo. No se guarda ni publica automáticamente: el administrador debe revisarla, aprobarla y desplegar el cambio."
+          icono="mail"
+        />
+        <Panel className="p-6">
+          <form onSubmit={prepararSolicitud} className="grid gap-4 lg:grid-cols-2">
+            <label className="space-y-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-50/45">Organización</span>
+              <input
+                name="organizacion"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-emerald-50/25 focus:border-lima-500/50 focus:outline-none"
+                placeholder="Nombre de la organización"
+              />
+            </label>
+            <label className="space-y-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-50/45">Correo de respuesta</span>
+              <input
+                name="contacto"
+                type="email"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-emerald-50/25 focus:border-lima-500/50 focus:outline-none"
+                placeholder="contacto@organizacion.org"
+              />
+            </label>
+            <label className="space-y-2 lg:col-span-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-50/45">Datos a actualizar</span>
+              <textarea
+                name="cambios"
+                required
+                rows={5}
+                className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-emerald-50/25 focus:border-lima-500/50 focus:outline-none"
+                placeholder="Indicá nombre, correo, Instagram, territorio u otra corrección que deba revisarse."
+              />
+            </label>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-2">
+              <Boton type="submit">
+                <Icon name="mail" className="h-4 w-4" /> Preparar correo para revisión
+              </Boton>
+              <p className="text-[10px] leading-relaxed text-emerald-50/45">
+                Destino: <span className="font-mono text-emerald-50/70">{FACC.email}</span>
+              </p>
+            </div>
+          </form>
+        </Panel>
       </section>
 
       {/* Fundadoras destacadas */}

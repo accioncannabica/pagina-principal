@@ -1,7 +1,10 @@
-import { ACTIVIDADES, KPIS, NOTICIAS, ORG } from "../data/content";
+import { EVENTO_SENADO, KPIS, NOTICIAS, NOVEDAD_SENADO, ORG } from "../data/content";
 import { GEO_CALOR, RADAR_ACCA, SERIE_MENSUAL } from "../data/eda";
 import { AreaStream, MapaCalorGeo, Radar } from "../components/charts";
-import { Badge, Boton, Counter, DemoBadge, Icon, Panel, Reveal, SectionTitle } from "../components/ui";
+import { Badge, Boton, Counter, Icon, Panel, Reveal, SectionTitle } from "../components/ui";
+import CarruselFotos from "../components/CarruselFotos";
+import { upcomingEvents } from "../observatorio/lib/culture";
+import { useOpenData } from "../observatorio/lib/openData";
 import type { Vista } from "../types";
 
 const SERIES = [
@@ -10,9 +13,11 @@ const SERIES = [
   { key: "prensa", label: "Prensa", color: "#22d3ee" },
 ];
 
-export default function Inicio({ irA }: { irA: (v: Vista) => void }) {
+export default function Inicio({ irA, irAGaleria, irACultura }: { irA: (v: Vista) => void; irAGaleria: (id: string) => void; irACultura: () => void }) {
   const ultimas = [...NOTICIAS].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 3);
-  const proximas = [...ACTIVIDADES].sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(-3).reverse();
+  const datosObservatorio = useOpenData("cultura");
+  const proximas = upcomingEvents(datosObservatorio.events);
+  const errorCatalogo = datosObservatorio.errors.find((error) => error.startsWith("Catálogo:"));
 
   return (
     <div className="space-y-14">
@@ -112,6 +117,27 @@ export default function Inicio({ irA }: { irA: (v: Vista) => void }) {
       {/* ---------- NOVEDADES PREVIEW ---------- */}
       <section>
         <SectionTitle kicker="Novedades" titulo="Lo último del ecosistema cannábico" icono="news" />
+        <Panel hover={false} className="mb-5 p-5 sm:p-6">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Badge tone="lima">Evento en el Senado · {EVENTO_SENADO.fecha}</Badge>
+              <h3 className="mt-4 text-lg font-semibold leading-snug text-white">{NOVEDAD_SENADO.titulo}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-emerald-50/65">{NOVEDAD_SENADO.organizacion}</p>
+              <a
+                href={`#galeria/${EVENTO_SENADO.id}`}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  irAGaleria(EVENTO_SENADO.id);
+                }}
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-lima-300 hover:text-lima-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lima-300"
+              >
+                Ver galería del evento <Icon name="arrow" className="h-4 w-4" />
+              </a>
+            </div>
+            <CarruselFotos fotos={EVENTO_SENADO.fotos} titulo={EVENTO_SENADO.titulo} />
+          </div>
+        </Panel>
         <div className="grid gap-4 md:grid-cols-3">
           {ultimas.map((n, i) => (
             <Reveal key={n.titular} delay={i * 90}>
@@ -142,28 +168,39 @@ export default function Inicio({ irA }: { irA: (v: Vista) => void }) {
           <MapaCalorGeo puntos={GEO_CALOR} />
           <Panel className="p-5">
             <h3 className="text-sm font-semibold text-white">Próximas actividades</h3>
-            <p className="mt-1 text-xs text-emerald-50/55">Agenda 2026-2027 · la última está marcada como demo</p>
+            <p className="mt-1 text-xs text-emerald-50/55">Próximos encuentros con fecha confirmada · Observatorio</p>
+            {errorCatalogo && <p role="status" className="mt-2 text-xs text-ambar-400">{errorCatalogo}</p>}
             <ul className="mt-4 space-y-3">
               {proximas.map((a) => (
-                <li key={a.titulo} className="flex gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-lima-500/25 bg-lima-500/10 font-mono text-[10px] leading-tight text-lima-300">
-                    {a.fecha.slice(8, 10)}
+                <li key={a.id} className="flex gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3">
+                  <span className="grid min-h-11 w-12 shrink-0 place-items-center rounded-lg border border-lima-500/25 bg-lima-500/10 py-1 text-center font-mono text-[10px] leading-tight text-lima-300">
+                    {a.start.slice(8, 10)}
                     <br />
-                    {["", "ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"][Number(a.fecha.slice(5, 7))]}
+                    {["", "ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"][Number(a.start.slice(5, 7))]}
+                    <br />
+                    {a.start.slice(0, 4)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold text-white">{a.titulo}</span>
+                    <a href={a.sourceUrl} target="_blank" rel="noreferrer" className="block text-xs font-semibold text-white hover:text-lima-300">{a.name}</a>
                     <span className="mt-0.5 block text-[11px] text-emerald-50/55">
-                      {a.lugar} · {a.alcance}
+                      {a.city} · {a.kind}
                     </span>
                   </span>
-                  {a.demo && <DemoBadge />}
                 </li>
               ))}
             </ul>
-            <Boton variante="fantasma" className="mt-4 w-full" onClick={() => irA("recorrido")}>
-              Ver recorrido completo <Icon name="arrow" className="h-4 w-4" />
-            </Boton>
+            {proximas.length === 0 && <p className="mt-4 text-xs text-emerald-50/60">No hay próximos eventos con fecha confirmada en el catálogo disponible.</p>}
+            <a
+              href="#observatorio/cultura"
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                irACultura();
+              }}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-emerald-50/80 hover:border-lima-500/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lima-300"
+            >
+              Ver Cultura y encuentros <Icon name="arrow" className="h-4 w-4" />
+            </a>
           </Panel>
         </div>
       </section>

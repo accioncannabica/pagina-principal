@@ -58,7 +58,7 @@ Responsabilidades:
 ## Navegación y flujo principal
 
 1. [`src/main.tsx`](../src/main.tsx) monta `<App />` en `#root` dentro de `StrictMode` e importa `index.css`.
-2. `App` calcula la vista inicial a partir del primer segmento del hash de la URL (`#eda`, `#reprocann`…); si no coincide con ningún `id` de `NAV_VISIBLE`, usa `inicio`. El observatorio guarda su pestaña como sub-ruta: `#observatorio/<pestaña>` (por ejemplo `#observatorio/territorio`; claves en `TABS` de `ObservatorioPage.tsx`). La shell solo compara el primer segmento y no pisa la sub-ruta; el observatorio la actualiza con `history.replaceState`.
+2. `App` calcula la vista inicial a partir del primer segmento del hash de la URL (`#eda`, `#reprocann`…); si no coincide con ningún `id` de `NAV_VISIBLE`, usa `inicio`. El observatorio guarda su pestaña como sub-ruta: `#observatorio/<pestaña>` (por ejemplo `#observatorio/territorio`; claves en `TABS` de `ObservatorioPage.tsx`). La galería usa `#galeria/<id>` para seleccionar un evento.
 3. Cada cambio de vista actualiza `window.location.hash`, hace scroll al inicio y renderiza la sección correspondiente. `VistaActual` se invoca como función (`{VistaActual()}`) y no como componente, porque está definida dentro de `App`: como componente se redefiniría en cada render y remontaría la vista (el observatorio perdería pestaña y filtros al escribir en el buscador). Nota: solo se lee el hash al cargar; no hay escucha de `hashchange` en la shell, por lo que los botones del navegador y editar el hash a mano no cambian la vista (observación derivada del código de `App.tsx`). Dentro del observatorio sí se escucha `hashchange` para cambiar de pestaña.
 4. El buscador filtra `NAV_VISIBLE` por título y bajada (máx. 6 resultados). La tecla `/` enfoca el buscador y `Escape` cierra el menú móvil.
 5. El ticker de la barra superior muestra las 6 noticias más recientes de `NOTICIAS` ordenadas por fecha.
@@ -67,13 +67,14 @@ Responsabilidades:
 
 | Vista (`id`) | Archivo | Contenido verificado |
 | --- | --- | --- |
-| `inicio` | `sections/Inicio.tsx` | KPIs, gráficos de resumen (serie mensual, radar, mapa de calor geográfico), accesos rápidos. |
+| `inicio` | `sections/Inicio.tsx` | Novedad destacada del evento en el Senado, próximos encuentros confirmados del Observatorio, KPIs, gráficos de resumen y accesos rápidos. |
 | `quienes` | `sections/QuienesSomos.tsx` | Descripción, pilares, línea de tiempo de hitos. |
-| `recorrido` | `sections/Recorrido.tsx` | Actividades y agenda con filtros por tipo (`AGENDA_FILTROS`) y heatmap. |
+| `recorrido` | `sections/Recorrido.tsx` | Cronología referenciada de actividades realizadas, galería de fotos y enlaces a reels, archivo histórico y agenda demo separada. |
 | `novedades` | `sections/Novedades.tsx` | Noticias con categorías y fuente. |
+| `galeria` | `sections/Galeria.tsx` | Selector de eventos, carrusel de fotografías con avance automático y pausa, y videos de YouTube. |
 | `patrones` | `sections/Patrones.tsx` + `investigaciones/patrones/` | Investigación «Patrones de consumo y percepciones de salud»: navegación interna, ticker, componentes dedicados (`components/`) y dataset estático (`data/research.ts`). |
 | `redes` | `sections/Redes.tsx` | Directorio y grafo de organizaciones. |
-| `facc` | `sections/Facc.tsx` | Datos de la federación, asambleas y líneas de trabajo. |
+| `facc` | `sections/Facc.tsx` | Nómina de miembros, contactos e Instagram, Comisión Directiva, cuatro ejes, asambleas y solicitudes de actualización. |
 | `reprocann` | `sections/Reprocann.tsx` | Definición, normativa, roles, requisitos, rangos de cultivo y pasos. |
 | `eda` | `sections/DataLab.tsx` | EDA con pestañas Univariado / Bivariado / Categórico y gradiente de peso. |
 | `observatorio` | `observatorio/ObservatorioPage.tsx` | Observatorio Global de Cannabis: 14 pestañas (panorama, atlas territorial, formas de uso, marcos penales, gasto judicial, cáñamo y precios, cultura, tendencias, ONGs, investigación publicada, laboratorio EDA, diccionario, fuentes y contacto). |
@@ -88,6 +89,22 @@ Responsabilidades:
 - **Dataset EDA** ([`eda.ts`](../src/data/eda.ts)): 220 registros `Consulta` generados con un generador congruencial lineal con semilla fija (`20260101`) y distribución normal (Box-Muller), por lo que el resultado es determinista. Exporta estadísticos (`stats`, `ESTADISTICOS`), histogramas, correlaciones (`MATRIZ_CORR`), conteos por categoría, y las series para el heatmap de agenda, el gradiente de peso (`PUNTOS_PESO`), el mapa geográfico, la serie mensual y el radar. `EDA_META.demo` es `true`.
 - **Investigación «Patrones de consumo»** ([`research.ts`](../src/investigaciones/patrones/data/research.ts)): metadatos del estudio, bins de edad y género, resultados de la encuesta, matrices de correlación, contenidos de mockups y scripts reproducibles. Alimenta los componentes `Overview`, `Eda`, `Heatmap`, `Mockups` y anexos.
 - No hay persistencia: el carrito, los filtros y el formulario viven en el estado de React y se pierden al recargar.
+
+## Mantenimiento de FACC
+
+La nómina de FACC y sus datos institucionales se mantienen en [`src/data/content.ts`](../src/data/content.ts). Los contactos sin información se muestran como «No informado» y los usuarios de Instagram se representan como enlaces solo cuando fueron provistos.
+
+La sección FACC permite preparar una solicitud por correo a `administracion.facc@gmail.com`, pero no envía, guarda ni publica cambios por sí sola. El administrador debe revisar y aprobar la solicitud, modificar la fuente local y desplegar una nueva versión. El logo oficial se sirve desde [`public/facc-logo.png`](../public/facc-logo.png).
+
+## Mantenimiento de la galería
+
+Para añadir un evento, copiar sus fotografías a una carpeta dentro de [`public/galeria/`](../public/galeria/), agregar una entrada a `GALERIA` en [`src/data/content.ts`](../src/data/content.ts) con un `id` único, título, fecha, rutas relativas a `public/` y descripciones alternativas. Los videos se agregan en `videos` con su título y el identificador de YouTube (por ejemplo, el valor de `v` en su enlace). Se pueden dejar vacíos los arreglos `fotos` o `videos` si el evento no tiene contenido de ese tipo.
+
+El sitio no tiene panel de carga: después de editar los datos hay que compilar y publicar una nueva versión, incluyendo los archivos de `dist/galeria/` junto a `dist/index.html`. YouTube puede impedir la inserción de un video; la galería ofrece un enlace al original.
+
+Para enlazar directamente a un evento, usar `#galeria/<id>` con el identificador definido en `GALERIA`. El carrusel de Inicio reutiliza las fotografías y los controles de la galería.
+
+La cronología y la galería integrada de Recorrido se mantienen en [`src/data/content.ts`](../src/data/content.ts): `ACTIVIDADES` admite períodos (`fechaFin`), referencias públicas, `galeriaId` y separa los hitos regulatorios o la agenda demo de las actividades realizadas. `ARCHIVO_SOCIAL` contiene los accesos a fotos y reels, y `DESTACADOS_HISTORICOS` reúne las historias destacadas de Instagram. Los medios de terceros se enlazan a su publicación original y no se descargan al repositorio sin autorización.
 
 ## Formulario de contacto, tienda y donaciones
 
