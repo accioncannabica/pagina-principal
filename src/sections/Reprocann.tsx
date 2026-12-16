@@ -23,7 +23,7 @@ const PASOS_POR_ROL: Record<Rol, { titulo: string; texto: string }[]> = {
     { titulo: "Cultivo responsable", texto: "El familiar puede ser quien cultive dentro de los rangos permitidos." },
     { titulo: "Seguimiento", texto: "El profesional mantiene la responsabilidad del tratamiento y su seguimiento." },
   ],
-  "Tercere cultivador": [
+  "Tercer cultivador": [
     { titulo: "Requisitos", texto: "Cultivar solo para sí y para uno/a único/a usuario/a; no exceder el doble del rango de un autocultivador." },
     { titulo: "Límite de representación", texto: "Como máximo 2 personas bajo el rol de cultivador, incluyéndose a sí mismo." },
     { titulo: "Conformidad del usuario/a", texto: "Se acredita la conformidad y la renuncia del usuario/a a ser autocultivador o vincularse con otra persona jurídica." },
