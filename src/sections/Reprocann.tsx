@@ -113,7 +113,7 @@ export default function Reprocann() {
           <Panel className="p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-cian-400/80">Recorrido · {rol}</p>
-              <DemoBadge texto="Maqueta" />
+              <DemoBadge texto="" />
             </div>
             <ol className="mt-5 space-y-4">
               {pasos.map((p, i) => (
