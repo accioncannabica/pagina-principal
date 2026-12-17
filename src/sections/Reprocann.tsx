@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { CONTACTO, ORG, REPROCANN } from "../data/content";
-import { Badge, Boton, DemoBadge, Icon, Panel, Progress, Reveal, SectionTitle } from "../components/ui";
+import { Badge, Boton, Icon, Panel, Progress, Reveal, SectionTitle } from "../components/ui";
 
 type Rol = "Usuario / Paciente" | "Autocultivo" | "Familiar / Responsable" | "Tercer cultivador" | "Persona jurídica permitida";
+
+const MOSTRAR_FORMULARIO_CONSULTA = false;
 
 const PASOS_POR_ROL: Record<Rol, { titulo: string; texto: string }[]> = {
   "Usuario / Paciente": [
@@ -197,10 +199,11 @@ export default function Reprocann() {
         <SectionTitle
           kicker="Contacto"
           titulo="Consultas sobre REPROCANN"
-          bajada="Dejanos tu mensaje y te orientamos sobre roles, requisitos y documentación. No compartimos datos personales con terceros."
+          bajada="Para consultas sobre roles, requisitos y documentación, escribinos por correo electrónico."
           icono="mail"
         />
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+          {MOSTRAR_FORMULARIO_CONSULTA ? (
           <Panel className="p-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
@@ -270,6 +273,16 @@ export default function Reprocann() {
               Formulario de demostración: al integrarse al backend, los mensajes se enviarán a {ORG.email}.
             </p>
           </Panel>
+          ) : (
+            <Panel className="p-6">
+              <p className="text-sm text-emerald-50/70">
+                Para consultas sobre REPROCANN, escribinos a{" "}
+                <a href={`mailto:${ORG.email}`} className="text-lima-300 underline hover:text-lima-400">
+                  {ORG.email}
+                </a>.
+              </p>
+            </Panel>
+          )}
 
           <div className="space-y-4">
             <Panel className="p-6">
