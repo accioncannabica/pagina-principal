@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import { CONTACTO, ORG, REPROCANN } from "../data/content";
 import { Badge, Boton, DemoBadge, Icon, Panel, Progress, Reveal, SectionTitle } from "../components/ui";
 
-type Rol = "Usuario/a | Paciente" | "Autocultivo" | "Familiar / Responsable" | "Tercer cultivador" | "Persona jurídica permitida";
+type Rol = "Usuario / Paciente" | "Autocultivo" | "Familiar / Responsable" | "Tercer cultivador" | "Persona jurídica permitida";
 
 const PASOS_POR_ROL: Record<Rol, { titulo: string; texto: string }[]> = {
-  "Usuario/a / Paciente": [
+  "Usuario / Paciente": [
     { titulo: "Indicación médica", texto: "Un profesional registrado en REFEPS con formación en cannabis medicinal indica el tratamiento y suscribe el consentimiento informado." },
     { titulo: "Validación en Mi Argentina", texto: "La persona crea o ingresa su cuenta y selecciona el rol “Paciente”." },
     { titulo: "Elección de modalidad", texto: "Autocultivo, familiar, tercer cultivador u organización civil (persona jurídica permitida)." },
@@ -19,26 +19,26 @@ const PASOS_POR_ROL: Record<Rol, { titulo: string; texto: string }[]> = {
   ],
   "Familiar / Responsable": [
     { titulo: "Registro del paciente", texto: "Desde “Mis personas a cargo” se busca a la persona por DNI y se la registra como paciente." },
-    { titulo: "Vínculo declarado", texto: "Madre, padre, tutore, curadore judicial o hija/o a cargo." },
+    { titulo: "Vínculo declarado", texto: "Madre, padre, tutor, curador judicial o hijo a cargo." },
     { titulo: "Cultivo responsable", texto: "El familiar puede ser quien cultive dentro de los rangos permitidos." },
     { titulo: "Seguimiento", texto: "El profesional mantiene la responsabilidad del tratamiento y su seguimiento." },
   ],
   "Tercer cultivador": [
-    { titulo: "Requisitos", texto: "Cultivar solo para sí y para uno/a único/a usuario/a; no exceder el doble del rango de un autocultivador." },
+    { titulo: "Requisitos", texto: "Cultivar solo para sí y para un único usuario; no exceder el doble del rango de un autocultivador." },
     { titulo: "Límite de representación", texto: "Como máximo 2 personas bajo el rol de cultivador, incluyéndose a sí mismo." },
-    { titulo: "Conformidad del usuario/a", texto: "Se acredita la conformidad y la renuncia del usuario/a a ser autocultivador o vincularse con otra persona jurídica." },
+    { titulo: "Conformidad del usuario", texto: "Se acredita la conformidad y la renuncia del usuario a ser autocultivador o vincularse con otra persona jurídica." },
     { titulo: "Transporte", texto: "Entre 1 y 6 frascos de 30 ml o hasta 40 g de flores secas." },
   ],
   "Persona jurídica permitida": [
     { titulo: "Constitución", texto: "Ser Asociación Civil, Fundación o persona jurídica con proyectos de I+D aprobados por la Ley 27.350." },
     { titulo: "Objeto social", texto: "Contemplar los objetivos del Programa Nacional para el Estudio y la Investigación del Uso Medicinal de la Planta de Cannabis." },
-    { titulo: "Nómina y declaraciones", texto: "Nómina de usuaries con nombre, apellido, DNI y domicilio; declaración jurada de cada usuarie." },
+    { titulo: "Nómina y declaraciones", texto: "Nómina de usuarios con nombre, apellido, DNI y domicilio; declaración jurada de cada usuario." },
     { titulo: "Mantenimiento", texto: "Certificado de vigencia anual, declaración jurada de domicilio y notificación municipal." },
   ],
 };
 
 export default function Reprocann() {
-  const [rol, setRol] = useState<Rol>("Usuario/a / Paciente");
+  const [rol, setRol] = useState<Rol>("Usuario / Paciente");
   const [chequeados, setChequeados] = useState<number[]>([]);
   const [normaAbierta, setNormaAbierta] = useState<string | null>("Decreto 883/2020");
   const [enviado, setEnviado] = useState(false);
